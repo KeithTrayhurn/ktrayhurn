@@ -1,230 +1,257 @@
-<!-- Damn, you're sneaking around in the code!? :0
- Crazy. 
- Anyways, feel free to explore. -- thanks freesia gaul for inspiring the basic asf html styling :pray:
--->  
+<!-- hiiiii!!!! welcome to my page :3
+     styled like it's 2008 and the internet was made of sparkle cursors -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keith Trayhurn</title>
+  <title>hiiiii!!!!</title>
   <style>
     body {
       margin: 0;
-      padding: 0;
-      background-color: #fff;
+      padding: 10px;
+      background-color: #fff; /* plain white */
+      font-family: Verdana, Geneva, Tahoma, sans-serif; /* blocky, not sharp */
+      font-style: normal;
       color: #333;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between; /* Aligns intro text left, video right */
-      align-items: start;
-      padding: 20px;
-      background-color: #fff;
-      color: #333;
-    }
-    
     .container {
-      max-width: 670px; /* Or any desired maximum width */
-      margin: 0 auto; /* Centers the container */
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 15px;
     }
 
-    .intro-text {
-      flex: 1; /* Takes up available space */
-      width: 200px;
-      line-height: 1.58;
+    /* the little scrolling banner up top, very 2008 */
+    marquee {
+      border-top: 2px dashed #999;
+      border-bottom: 2px dashed #999;
+      padding: 3px 0;
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 15px;
     }
-    
-    .intro-image {
-      width: 100%;
+
+    /* top row: name on the left, hi :) picture on the right */
+    .top-row {
       display: flex;
-      cursor: pointer;
+      align-items: flex-start;
+      gap: 15px;
+      flex-wrap: wrap; /* stacks on phones */
     }
 
-    .video-container {
-      flex: 1; /* Don't grow/shrink */
-      width: 200px; /* Adjust as needed */
-      height: 220px; /* Adjust as needed */
-      background-color: #fff; /* Placeholder for video */
+    .name-side {
+      flex: 1;
+      min-width: 220px;
     }
 
-    .content {
-      padding: 20px;
+    .pic-side {
+      width: 180px;
+      flex-shrink: 0;
     }
 
-    .grid-container {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr); /* 4 columns on desktop */
-      gap: 10px;
+    .pic-frame {
+      text-align: center;
     }
 
-    .grid-item {
+    .pic-frame img {
       width: 100%;
-      /*height: 150px;  Removed fixed height */
-      background-color: #ccc; /* Placeholder */
-      cursor: pointer;
-      overflow: hidden; /* Hide content that overflows */
-      position: relative; /* For centering */
+      height: auto;
+      display: block;
     }
-    
-    .grid-image {
+
+    .pic-caption {
+      font-size: 12px;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    /* kenocoa title with sparkles */
+    .title-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 5px 10px;
+    }
+
+    h1.kenocoa {
+      margin: 0;
+      font-family: "Arial Black", Arial, sans-serif; /* blocky */
+      font-style: normal;
+      font-weight: 900;
+      font-size: 42px;
+      color: #ff8fbf; /* soft pink - the only pink on the page */
+      letter-spacing: 1px;
+    }
+
+    /* rainbow puke 8-bit sparkles floating around the name */
+    .sparkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      /* giffy: hard on/off blinking in steps, no smooth fades */
+      animation: blink8 0.8s steps(1, end) infinite;
+    }
+
+    .sparkle.s1 { top: -12px; left: -5px;   color: #c8ff00; animation-delay: 0s; }
+    .sparkle.s2 { top: -16px; right: 15px;  color: #ff00d4; animation-delay: 0.3s; }
+    .sparkle.s3 { bottom: -10px; left: 30px; color: #00e5ff; animation-delay: 0.6s; }
+    .sparkle.s4 { bottom: -14px; right: -8px; color: #ffe600; animation-delay: 0.15s; }
+    .sparkle.s5 { top: 40%; left: -18px;    color: #7CFC00; animation-delay: 0.45s; }
+
+    @keyframes blink8 {
+      0%   { opacity: 1; }
+      50%  { opacity: 0.15; }
+      100% { opacity: 1; }
+    }
+
+    /* each sparkle blinks on its own beat, like old blinkies */
+    .sparkle.s1 { animation-duration: 0.6s; }
+    .sparkle.s2 { animation-duration: 0.9s; }
+    .sparkle.s3 { animation-duration: 0.75s; }
+    .sparkle.s4 { animation-duration: 1.05s; }
+    .sparkle.s5 { animation-duration: 0.85s; }
+
+    .tagline {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    .section {
+      margin-top: 18px;
+      padding: 10px 2px;
+      border-top: 2px dashed #ccc;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    a {
+      color: #333;
+      font-weight: bold;
+    }
+
+    a:hover {
+      color: #000;
+    }
+
+    .blink {
+      animation: blinky 1s step-start infinite;
+    }
+
+    @keyframes blinky {
+      50% { visibility: hidden; }
+    }
+
+    /* responsive video embeds (stay 16:9 on phones) */
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 8px;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover; /* Crucial: Crops and covers */
-      object-position: center; /* Centers the image within the container */
-      display: block; /* Removes any default inline spacing */
-    }
-    
-    .grid-text {
-      justify-content: center; /* Aligns intro text left, video right */
-      align-items: center;
+      border: 0;
     }
 
-    .art-grid-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+    .heart8 {
+      height: 1em;      /* pixel heart sits in line with the text */
+      width: auto;
+      vertical-align: -0.15em;
     }
 
-    .art-grid-item {
-      width: 100%;
-      /*height: 150px; Removed fixed height */
-      background-color: #eee;
-      cursor: pointer;
-      overflow: hidden;
-      position: relative; /* For centering */
+    .ethanol {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 15px;
     }
 
-    /* Media query for mobile */
-    @media (max-width: 768px) {
-      .grid-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+    .footer-links {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* phones: picture goes under the text, full width-ish */
+    @media (max-width: 500px) {
+      .pic-side {
+        width: 60%;
+        margin: 0 auto;
       }
-
-      .art-grid-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+      h1.kenocoa {
+        font-size: 34px;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Your page content goes here -->
-    <header>
-      <div class="intro-text">
-        <h3>KT</h3>
-        <p>> 20, Aussie, Engineer, Artist <br>> Crazy about everything <br>> Can we have 26 hour days pls 🙏❤️ </p>
-        <div> 
-          <img src="./images/Normal 2am activities!!!!!.jpg" class="intro-image fullscreenable" alt="2am">
-        </div>
-      </div>
-      <div class="content">
-      </div>
-      <div class="video-container">
-        <iframe width=100% height="329" src="https://www.youtube-nocookie.com/embed/n4y_xoRcknY?si=LF6X51YIXdkXqbxw&amp;controls=1&autoplay=1&mute=1" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
-      </div>
-    </header>
 
-    <div class="content">
-      <h3>Projects</h3>
-      <div class="grid-container">
-        <a href="./projects/IT1/IT1.html">
-          <div class="grid-item">
-            <img src="./projects/IT1/IT1.jpg" class="grid-image" alt="IT1" title="IT1">
-          </div>
-        </a>
-        <a href="./projects/SUMO24/SUMO24.html">
-          <div class="grid-item">
-            <img src="./projects/SUMO24/SUMO24.png" class="grid-image" alt="SUMO24" title="SUMO24">
-          </div>
-        </a>
-        <a href="./projects/FRC2026/FRC2026.html">
-          <div class="grid-item">
-            <img src="./projects/FRC2026/FRC2026.jpg" class="grid-image" alt="FRC2026" title="FRC2026">
-          </div>
-        </a>
-        <a href="./projects/MONG24/MONG24.html">
-          <div class="grid-item">
-            <img src="./projects/MONG24/MONG24.jpg" class="grid-image" alt="MONG24" title="MONG24">
-          </div>
-        </a>
-        <a href="./projects/SUMO25/SUMO25.html">
-          <div class="grid-item">
-            <img src="./projects/SUMO25/SUMO25.jpg" class="grid-image" alt="SUMO25" title="SUMO25">
-          </div>
-        </a>
-        <a href="./projects/EMU2ORBIT/EMU2ORBIT.html">
-          <div class="grid-item">
-            <img src="./projects//EMU2ORBIT/EMU2ORBIT.jpg" class="grid-image" alt="EMU2ORBIT" title="EMU2ORBIT">
-          </div>
-        </a>
-        <a href="./projects/MATSCI/MATSCI.html">
-          <div class="grid-item">
-            <img src="./projects/MATSCI/MATSCI.jpg" class="grid-image" alt="MATSCI" title="MATSCI">
-          </div>
-        </a>
-        <a href="./projects/FRC2024/FRC2024.html">
-          <div class="grid-item">
-            <img src="./projects/FRC2024/FRC2024.jpg" class="grid-image" alt="FRC2024" title="FRC2024">
-          </div>
-        </a>
-        <a href="./projects/DESN1000/DESN1000.html">
-          <div class="grid-item">
-            <img src="./projects/DESN1000/DESN1000.jpg" class="grid-image" alt="DESN1000" title="DESN1000">
-          </div>
-        </a>
-        <a href="./projects/FRC2025/FRC2025.html">
-          <div class="grid-item">
-            <img src="./projects/FRC2025/FRC2025.jpg" class="grid-image" alt="FRC2025" title="FRC2025">
-          </div>
-        </a>
-        <a href="./projects/FRC2023/FRC2023.html">
-          <div class="grid-item">
-            <img src="./projects/FRC2023/FRC2023.jpg" class="grid-image" alt="FRC2023" title="FRC2023">
-          </div>
-        </a>
-        <a href="./projects/LACE2026/LACE2026.html">
-          <div class="grid-item">
-            <img src="./projects/LACE2026/LACE2026.jpg" class="grid-image" alt="LACE2026" title="LACE2026">
-          </div>
-        </a>
-        <a href="./projects/FTC2025/FTC2025.html">
-          <div class="grid-item">
-            <img src="./projects/FTC2025/FTC2025.jpg" class="grid-image" alt="FTC2025" title="FTC2025">
-          </div>
-        </a>
-        <a href="./projects/F360/F360.html">
-          <div class="grid-item">
-            <img src="./projects/F360/F360.jpg" class="grid-image" alt="F360" title="F360">
-          </div>
-        </a>
-        <!-- Add more project items as needed -->
+    <marquee scrollamount="4">&#9733;&#65377;.&#65377;*:.&#65377;.&#65377;* hiiiii!!!! welcome 2 my corner of the internet *:.&#65377;.&#65377;*:&#65377;.&#65377;*&#9733;</marquee>
+
+    <div class="top-row">
+      <div class="name-side">
+        <div class="title-wrap">
+          <svg class="sparkle s1" viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg>
+          <svg class="sparkle s2" viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg>
+          <svg class="sparkle s3" viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg>
+          <svg class="sparkle s4" viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg>
+          <svg class="sparkle s5" viewBox="0 0 5 5" shape-rendering="crispEdges"><path fill="currentColor" d="M2 0h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg>
+          <h1 class="kenocoa">kenocoa</h1>
+        </div>
+        <p class="tagline">
+          me engineer and draw<br>
+          and a lot of other things
+        </p>
       </div>
 
-      <h3>Art :3 ⋆ ｡ ✧ : ･. ﾟ ☁︎ ｡ ⋆ ｡ ﾟ☾ ﾟ</h3>
-      <div class="art-grid-container">
-        <div class="art-grid-item">
-          <img src="./images/HSC BOW.jpg" class="grid-image fullscreenable" alt="HSC BOW" title="Click to fullscreen">
+      <div class="pic-side">
+        <div class="pic-frame">
+          <img src="hi%3A%29.jpg" alt="lace smiling, saying hi :)" title="hi :)">
+          <div class="pic-caption">hi :) meow</div>
         </div>
-        <div class="art-grid-item">
-          <img src="./images/Hiking Gary Oil Painting.jpg" class="grid-image fullscreenable" alt="Hiking Gary Oil Painting" title="Click to fullscreen">
-        </div>
-        <div class="art-grid-item">
-          <img src="./images/Hiking Gary Beach with sis.jpg" class="grid-image fullscreenable" alt="Hiking Gary Beach with sis" title="Click to fullscreen">
-        </div>
-        <div class="art-grid-item">
-          <img src="./images/HSC BOW 2.jpg" class="grid-image fullscreenable" alt="HSC BOW 2" title="Click to fullscreen">
-        </div>
-        <div class="art-grid-item">
-          <img src="./images/Koala.jpg" class="grid-image fullscreenable" alt="Koala" title="Click to fullscreen">
-        </div>
-        <!-- Add more art items as needed -->
       </div>
     </div>
-  </div>
-  <script src="./index.js"></script>
 
+    <div class="section">
+      watch me go skateboards
+      <div class="video-box">
+        <iframe src="https://www.youtube-nocookie.com/embed/4GLIiFZx3vw" title="watch me go skateboards" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="section">
+      my links:<br>
+      &#9734; personal site: <a href="https://ktrayhurn.au">ktrayhurn.au</a><br>
+      &#9734; art site: <a href="https://kenocoa.github.io">kenocoa.github.io</a>
+    </div>
+
+    <div class="section">
+      (depressing cyberpunk dystopia version
+      <span class="blink">&#9888;</span> for 2am viewing :3 <span class="blink">&#9888;</span>)
+      <div class="video-box">
+        <iframe src="https://www.youtube-nocookie.com/embed/rictczNf8E8?start=166" title="depressing cyberpunk dystopia version (for 2am viewing)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <div class="ethanol">
+      rainbow ethanol only pls!! <svg class="heart8" viewBox="0 0 8 6" shape-rendering="crispEdges" role="img" aria-label="8-bit heart"><g fill="#ff6fa5"><rect x="1" y="0" width="2" height="1"/><rect x="4" y="0" width="2" height="1"/><rect x="0" y="1" width="8" height="2"/><rect x="1" y="3" width="6" height="1"/><rect x="2" y="4" width="4" height="1"/><rect x="3" y="5" width="2" height="1"/></g></svg>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://ktrayhurn.au">[ home ]</a>
+      &#128155;&#128153;&#128156;&#128153;&#128155;
+      thx 4 visiting!!
+    </div>
+
+  </div>
 </body>
 </html>
